@@ -1,0 +1,2920 @@
+{
+  "name": "finhealth-pro",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18",
+    "react-dom": "^18",
+    "next-auth": "^4.24.7",
+    "googleapis": "^140.0.1",
+    "google-auth-library": "^9.11.0",
+    "@radix-ui/react-avatar": "^1.0.4",
+    "@radix-ui/react-dialog": "^1.0.5",
+    "@radix-ui/react-dropdown-menu": "^2.0.6",
+    "@radix-ui/react-label": "^2.0.2",
+    "@radix-ui/react-progress": "^1.0.3",
+    "@radix-ui/react-radio-group": "^1.1.3",
+    "@radix-ui/react-select": "^2.0.0",
+    "@radix-ui/react-separator": "^1.0.3",
+    "@radix-ui/react-slot": "^1.0.2",
+    "@radix-ui/react-tabs": "^1.0.4",
+    "@radix-ui/react-toast": "^1.1.5",
+    "@radix-ui/react-tooltip": "^1.0.7",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.395.0",
+    "tailwind-merge": "^2.3.0",
+    "tailwindcss-animate": "^1.0.7",
+    "recharts": "^2.12.7",
+    "qrcode": "^1.5.4",
+    "uuid": "^10.0.0",
+    "date-fns": "^3.6.0",
+    "framer-motion": "^11.2.12",
+    "react-confetti": "^6.1.0",
+    "react-circular-progressbar": "^2.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/qrcode": "^1.5.5",
+    "@types/uuid": "^10.0.0",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.5"
+  }
+}
+```
+
+---
+
+## File 2: `tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}
+```
+
+---
+
+## File 3: `next.config.js`
+
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    domains: [
+      'lh3.googleusercontent.com',
+      'googleusercontent.com',
+    ],
+  },
+  env: {
+    NEXTAUTH_URL: process.env.NEXTAUTH_URL,
+  },
+}
+
+module.exports = nextConfig
+```
+
+---
+
+## File 4: `tailwind.config.js`
+
+```js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: ["class"],
+  content: [
+    './pages/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './app/**/*.{ts,tsx}',
+    './src/**/*.{ts,tsx}',
+  ],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        brand: {
+          50: "#f0f9ff",
+          100: "#e0f2fe",
+          200: "#bae6fd",
+          300: "#7dd3fc",
+          400: "#38bdf8",
+          500: "#0ea5e9",
+          600: "#0284c7",
+          700: "#0369a1",
+          800: "#075985",
+          900: "#0c4a6e",
+        },
+        success: {
+          DEFAULT: "#22c55e",
+          foreground: "#fff",
+        },
+        warning: {
+          DEFAULT: "#f59e0b",
+          foreground: "#fff",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "score-fill": {
+          from: { strokeDashoffset: "100" },
+          to: { strokeDashoffset: "var(--score-offset)" },
+        },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-in": {
+          from: { transform: "translateX(-100%)" },
+          to: { transform: "translateX(0)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "score-fill": "score-fill 1.5s ease-out forwards",
+        "fade-in": "fade-in 0.5s ease-out",
+        "slide-in": "slide-in 0.3s ease-out",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+}
+```
+
+---
+
+## File 5: `vercel.json`
+
+```json
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## File 6: `.env.example`
+
+```env
+# NextAuth
+NEXTAUTH_URL=https://your-domain.vercel.app
+NEXTAUTH_SECRET=your-nextauth-secret-min-32-chars
+
+# Google OAuth (from Google Cloud Console)
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# Google Sheets (Service Account)
+GOOGLE_SERVICE_ACCOUNT_EMAIL=your-service-account@project.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\nYOUR_KEY_HERE\n-----END RSA PRIVATE KEY-----"
+
+# Google Sheets IDs (Create these sheets and paste IDs here)
+SHEET_MFD_ID=your-mfd-master-sheet-id
+SHEET_LEADS_ID=your-leads-sheet-id
+SHEET_CAMPAIGNS_ID=your-campaigns-sheet-id
+SHEET_ASSESSMENTS_ID=your-assessments-sheet-id
+SHEET_REFERRALS_ID=your-referrals-sheet-id
+SHEET_ADMIN_ID=your-admin-sheet-id
+
+# Admin (your email to access admin dashboard)
+ADMIN_EMAIL=your@email.com
+
+# App Config
+NEXT_PUBLIC_APP_URL=https://your-domain.vercel.app
+NEXT_PUBLIC_APP_NAME=FinHealth Pro
+```
+
+---
+
+## File 7: `types/index.ts`
+
+```typescript
+export interface MFD {
+  id: string
+  name: string
+  email: string
+  image?: string
+  googleId: string
+  signupDate: string
+  lastLogin: string
+  planType: 'free' | 'pro' | 'enterprise'
+  totalLeads?: number
+  hotLeads?: number
+  campaigns?: number
+  referrals?: number
+  estimatedAUM?: number
+  conversions?: number
+}
+
+export interface Lead {
+  id: string
+  mfdId: string
+  campaignId: string
+  assessmentId: string
+  name: string
+  mobile: string
+  email: string
+  age: number
+  profession: string
+  city: string
+  monthlyIncome: number
+  monthlyExpenditure: number
+  monthlySavings: number
+  hasHealthInsurance: boolean
+  hasTermInsurance: boolean
+  existingSIP: number
+  hasMutualFunds: boolean
+  hasStocks: boolean
+  hasFDs: boolean
+  hasEmergencyFund: boolean
+  maritalStatus: string
+  dependents: number
+  primaryGoal: string
+  timeHorizon: string
+  interestedInTaxSaving: boolean
+  interestedInReport: boolean
+  interestedInConsultation: boolean
+  financialHealthScore: number
+  sipReadinessScore: number
+  insuranceScore: number
+  taxScore: number
+  retirementScore: number
+  financialCapacityScore: number
+  productGapScore: number
+  investmentReadinessScore: number
+  urgencyScore: number
+  leadScore: number
+  leadCategory: 'hot' | 'warm' | 'nurture' | 'low'
+  estimatedSIPCapacity: number
+  recommendedProducts: string
+  bestConversationStarter: string
+  bestTimeToContact: string
+  submittedAt: string
+  lastContacted?: string
+  status: 'new' | 'contacted' | 'converted' | 'lost'
+  notes?: string
+  referredBy?: string
+  referralCode?: string
+}
+
+export interface Campaign {
+  id: string
+  mfdId: string
+  name: string
+  type: CampaignType
+  description: string
+  status: 'active' | 'paused' | 'ended'
+  createdAt: string
+  totalProfiles: number
+  hotLeads: number
+  potentialAUM: number
+  qrCode?: string
+  assessmentUrl: string
+  whatsappMessage: string
+  color: string
+  icon: string
+}
+
+export type CampaignType =
+  | 'investor_awareness'
+  | 'tax_saving'
+  | 'sip_awareness'
+  | 'insurance_audit'
+  | 'retirement_planning'
+  | 'womens_planning'
+
+export interface Assessment {
+  id: string
+  campaignId: string
+  mfdId: string
+  stage: number
+  data: Partial<Lead>
+  completedAt?: string
+}
+
+export interface Referral {
+  id: string
+  mfdId: string
+  referrerId: string
+  referrerName: string
+  referredEmail: string
+  referredName?: string
+  referralCode: string
+  status: 'pending' | 'completed' | 'converted'
+  createdAt: string
+  completedAt?: string
+  rewardPoints: number
+}
+
+export interface AdminStats {
+  totalMFDs: number
+  newMFDsToday: number
+  activeMFDs: number
+  totalProspects: number
+  totalAssessments: number
+  totalHotLeads: number
+  totalReferrals: number
+  totalCampaigns: number
+  estimatedPlatformAUM: number
+  newUsersThisWeek: number
+  newUsersThisMonth: number
+  freePlanUsers: number
+  proPlanUsers: number
+}
+
+export interface DashboardData {
+  mfd: MFD
+  hotLeads: Lead[]
+  followUps: Lead[]
+  newLeadsToday: number
+  newHotLeadsToday: number
+  potentialAUM: number
+  totalConversions: number
+  activeCampaigns: Campaign[]
+  recentLeads: Lead[]
+}
+
+export interface ScoreBreakdown {
+  financialHealthScore: number
+  sipReadinessScore: number
+  insuranceScore: number
+  taxScore: number
+  retirementScore: number
+  badges: Badge[]
+  recommendations: Recommendation[]
+  leadCategory: 'hot' | 'warm' | 'nurture' | 'low'
+  estimatedSIPCapacity: number
+  topRecommendedProduct: string
+}
+
+export interface Badge {
+  id: string
+  title: string
+  description: string
+  icon: string
+  earned: boolean
+  color: string
+}
+
+export interface Recommendation {
+  id: string
+  title: string
+  description: string
+  priority: 'high' | 'medium' | 'low'
+  category: string
+  icon: string
+}
+```
+
+---
+
+## File 8: `lib/constants.ts`
+
+```typescript
+export const CAMPAIGN_TYPES = {
+  investor_awareness: {
+    label: 'Investor Awareness Program',
+    icon: '📊',
+    color: '#0ea5e9',
+    description: 'Educate prospects about mutual fund investing',
+    whatsappTemplate: `🎯 *Discover Your Financial Health Score!*
+
+Hi! You're invited to take a FREE 3-minute Financial Health Assessment.
+
+✅ Get your personalized Financial Health Score
+✅ Discover investment gaps  
+✅ Get AI-powered recommendations
+
+👉 Click here: {{LINK}}
+
+Takes just 3 minutes. No spam. Pure value! 💰`,
+  },
+  tax_saving: {
+    label: 'Tax Saving Campaign',
+    icon: '💰',
+    color: '#22c55e',
+    description: 'Help prospects save tax with ELSS and other instruments',
+    whatsappTemplate: `💰 *Save Tax This Year!*
+
+Deadline approaching! Have you planned your tax savings?
+
+Take our 3-minute Financial Health Check:
+✅ Know exactly how much tax you can save
+✅ Get personalized ELSS recommendations
+✅ Free consultation available
+
+👉 Start here: {{LINK}}
+
+Don't miss the deadline! ⏰`,
+  },
+  sip_awareness: {
+    label: 'SIP Awareness Campaign',
+    icon: '📈',
+    color: '#8b5cf6',
+    description: 'Convert prospects to SIP investors',
+    whatsappTemplate: `📈 *Start Your Wealth Journey!*
+
+Did you know? A ₹5,000 SIP can grow to ₹1 Crore in 20 years!
+
+Find out your SIP potential:
+✅ Calculate your ideal SIP amount
+✅ See projected wealth growth
+✅ Get started in minutes
+
+👉 Check now: {{LINK}}`,
+  },
+  insurance_audit: {
+    label: 'Insurance Audit Campaign',
+    icon: '🛡️',
+    color: '#ef4444',
+    description: 'Identify insurance gaps in prospect portfolios',
+    whatsappTemplate: `🛡️ *Is Your Family Protected?*
+
+Most people are severely under-insured. Are you?
+
+Take our 3-minute Insurance Audit:
+✅ Check your coverage gaps
+✅ Calculate ideal cover amount
+✅ Get protection score
+
+👉 Audit now: {{LINK}}
+
+Your family's security matters! ❤️`,
+  },
+  retirement_planning: {
+    label: 'Retirement Planning Campaign',
+    icon: '🏖️',
+    color: '#f59e0b',
+    description: 'Help prospects plan for retirement',
+    whatsappTemplate: `🏖️ *Will You Have Enough For Retirement?*
+
+Most people realize too late that they haven't saved enough.
+
+Take 3 minutes to find out:
+✅ Your Retirement Readiness Score
+✅ Monthly savings needed
+✅ Best retirement strategies
+
+👉 Calculate now: {{LINK}}`,
+  },
+  womens_planning: {
+    label: "Women's Financial Planning",
+    icon: '👩',
+    color: '#ec4899',
+    description: "Financial empowerment for women",
+    whatsappTemplate: `👩 *Your Financial Freedom Starts Here!*
+
+Take control of your financial future today.
+
+3-minute Financial Wellness Check:
+✅ Personal Financial Health Score
+✅ Goal-based recommendations
+✅ Investment strategies for women
+
+👉 Start here: {{LINK}}
+
+Because financial independence is power! 💪`,
+  },
+}
+
+export const SHEET_HEADERS = {
+  MFD: [
+    'MFD ID', 'Name', 'Email', 'Profile Picture URL', 
+    'Signup Date', 'Last Login', 'Plan Type', 'Google ID'
+  ],
+  LEADS: [
+    'Lead ID', 'MFD ID', 'Campaign ID', 'Assessment ID',
+    'Name', 'Mobile', 'Email', 'Age', 'Profession', 'City',
+    'Monthly Income', 'Monthly Expenditure', 'Monthly Savings',
+    'Has Health Insurance', 'Has Term Insurance', 'Existing SIP',
+    'Has Mutual Funds', 'Has Stocks', 'Has FDs', 'Has Emergency Fund',
+    'Marital Status', 'Dependents', 'Primary Goal', 'Time Horizon',
+    'Interested Tax Saving', 'Interested Report', 'Interested Consultation',
+    'Financial Health Score', 'SIP Readiness Score', 'Insurance Score',
+    'Tax Score', 'Retirement Score', 'Financial Capacity Score',
+    'Product Gap Score', 'Investment Readiness Score', 'Urgency Score',
+    'Lead Score', 'Lead Category', 'Estimated SIP Capacity',
+    'Recommended Products', 'Best Conversation Starter', 'Best Time To Contact',
+    'Submitted At', 'Last Contacted', 'Status', 'Notes', 'Referred By', 'Referral Code'
+  ],
+  CAMPAIGNS: [
+    'Campaign ID', 'MFD ID', 'Name', 'Type', 'Description', 'Status',
+    'Created At', 'Total Profiles', 'Hot Leads', 'Potential AUM',
+    'Assessment URL', 'WhatsApp Message', 'Color', 'Icon'
+  ],
+  ASSESSMENTS: [
+    'Assessment ID', 'Campaign ID', 'MFD ID', 'Stage', 'Data JSON', 'Created At', 'Completed At'
+  ],
+  REFERRALS: [
+    'Referral ID', 'MFD ID', 'Referrer ID', 'Referrer Name', 'Referred Email',
+    'Referred Name', 'Referral Code', 'Status', 'Created At', 'Completed At', 'Reward Points'
+  ],
+}
+
+export const PROFESSIONS = [
+  'Salaried - Government', 'Salaried - Private', 'Business Owner',
+  'Doctor', 'Lawyer', 'CA/CS', 'Engineer', 'Teacher', 'Retired',
+  'Homemaker', 'Freelancer', 'Other'
+]
+
+export const FINANCIAL_GOALS = [
+  'Wealth Creation', 'Tax Saving', 'Retirement Planning',
+  'Child Education', 'Home Purchase', 'Emergency Fund', 'Other'
+]
+
+export const TIME_HORIZONS = [
+  'Less than 1 year', '1-3 years', '3-5 years', '5-10 years', 'More than 10 years'
+]
+```
+
+---
+
+## File 9: `lib/utils.ts`
+
+```typescript
+import { type ClassValue, clsx } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+export function generateId(prefix: string = ''): string {
+  const timestamp = Date.now().toString(36)
+  const random = Math.random().toString(36).substring(2, 7)
+  return `${prefix}${timestamp}${random}`.toUpperCase()
+}
+
+export function formatCurrency(amount: number): string {
+  if (amount >= 10000000) {
+    return `₹${(amount / 10000000).toFixed(1)}Cr`
+  } else if (amount >= 100000) {
+    return `₹${(amount / 100000).toFixed(1)}L`
+  } else if (amount >= 1000) {
+    return `₹${(amount / 1000).toFixed(0)}K`
+  }
+  return `₹${amount.toLocaleString('en-IN')}`
+}
+
+export function formatDate(dateString: string): string {
+  if (!dateString) return 'N/A'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  })
+}
+
+export function getScoreColor(score: number): string {
+  if (score >= 80) return '#22c55e'
+  if (score >= 60) return '#f59e0b'
+  if (score >= 40) return '#f97316'
+  return '#ef4444'
+}
+
+export function getScoreLabel(score: number): string {
+  if (score >= 80) return 'Excellent'
+  if (score >= 60) return 'Good'
+  if (score >= 40) return 'Fair'
+  return 'Needs Attention'
+}
+
+export function getLeadCategoryColor(category: string): string {
+  switch (category) {
+    case 'hot': return 'bg-red-100 text-red-700 border-red-200'
+    case 'warm': return 'bg-orange-100 text-orange-700 border-orange-200'
+    case 'nurture': return 'bg-blue-100 text-blue-700 border-blue-200'
+    case 'low': return 'bg-gray-100 text-gray-700 border-gray-200'
+    default: return 'bg-gray-100 text-gray-700 border-gray-200'
+  }
+}
+
+export function getLeadCategoryLabel(category: string): string {
+  switch (category) {
+    case 'hot': return '🔥 Hot Lead'
+    case 'warm': return '⚡ Warm Lead'
+    case 'nurture': return '💧 Nurture'
+    case 'low': return '❄️ Low Priority'
+    default: return category
+  }
+}
+
+export function generateReferralCode(name: string): string {
+  const clean = name.replace(/[^a-zA-Z]/g, '').toUpperCase().substring(0, 4)
+  const num = Math.floor(1000 + Math.random() * 9000)
+  return `${clean}${num}`
+}
+
+export function getGreeting(): string {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good Morning'
+  if (hour < 17) return 'Good Afternoon'
+  return 'Good Evening'
+}
+
+export function daysSince(dateString: string): number {
+  const date = new Date(dateString)
+  const now = new Date()
+  const diff = now.getTime() - date.getTime()
+  return Math.floor(diff / (1000 * 60 * 60 * 24))
+}
+
+export function calculateSIPProjection(monthlyAmount: number, years: number, rate: number = 12): number {
+  const monthlyRate = rate / 12 / 100
+  const months = years * 12
+  return monthlyAmount * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate)
+}
+```
+
+---
+
+## File 10: `lib/scoring.ts`
+
+```typescript
+import type { Lead, ScoreBreakdown, Badge, Recommendation } from '@/types'
+
+export function calculateLeadScores(data: Partial<Lead>): ScoreBreakdown {
+  const monthlyIncome = Number(data.monthlyIncome) || 0
+  const monthlyExpenditure = Number(data.monthlyExpenditure) || 0
+  const monthlySavings = Number(data.monthlySavings) || 0
+  const existingSIP = Number(data.existingSIP) || 0
+  const dependents = Number(data.dependents) || 0
+  const age = Number(data.age) || 30
+
+  // 1. Financial Capacity Score (0-100)
+  let financialCapacityScore = 0
+  if (monthlyIncome > 0) {
+    const savingsRate = (monthlySavings / monthlyIncome) * 100
+    if (monthlyIncome >= 100000) financialCapacityScore += 40
+    else if (monthlyIncome >= 50000) financialCapacityScore += 25
+    else if (monthlyIncome >= 25000) financialCapacityScore += 15
+    else financialCapacityScore += 5
+
+    if (savingsRate >= 30) financialCapacityScore += 40
+    else if (savingsRate >= 20) financialCapacityScore += 25
+    else if (savingsRate >= 10) financialCapacityScore += 15
+    else financialCapacityScore += 5
+
+    if (monthlySavings > 20000) financialCapacityScore += 20
+    else if (monthlySavings > 10000) financialCapacityScore += 15
+    else if (monthlySavings > 5000) financialCapacityScore += 10
+    else financialCapacityScore += 5
+  }
+  financialCapacityScore = Math.min(100, financialCapacityScore)
+
+  // 2. Product Gap Score (0-100)
+  let productGapScore = 0
+  if (!data.hasHealthInsurance) productGapScore += 30
+  if (!data.hasTermInsurance) productGapScore += 30
+  if (existingSIP === 0) productGapScore += 25
+  if (!data.hasEmergencyFund) productGapScore += 15
+  productGapScore = Math.min(100, productGapScore)
+
+  // 3. Investment Readiness Score (0-100)
+  let investmentReadinessScore = 0
+  if (existingSIP > 0) investmentReadinessScore += 30
+  if (data.hasMutualFunds) investmentReadinessScore += 20
+  if (data.hasStocks) investmentReadinessScore += 15
+  if (data.interestedInReport) investmentReadinessScore += 20
+  if (data.interestedInConsultation) investmentReadinessScore += 15
+  investmentReadinessScore = Math.min(100, investmentReadinessScore)
+
+  // 4. Urgency Score (0-100)
+  let urgencyScore = 0
+  if (data.interestedInTaxSaving) urgencyScore += 30
+  if (dependents > 0) urgencyScore += 25
+  if (age > 35) urgencyScore += 20
+  if (data.primaryGoal === 'Retirement Planning') urgencyScore += 15
+  if (data.primaryGoal === 'Child Education') urgencyScore += 10
+  urgencyScore = Math.min(100, urgencyScore)
+
+  // Final Lead Score
+  const leadScore = Math.round(
+    (financialCapacityScore * 0.35) +
+    (productGapScore * 0.25) +
+    (investmentReadinessScore * 0.20) +
+    (urgencyScore * 0.20)
+  )
+
+  // Lead Category
+  let leadCategory: 'hot' | 'warm' | 'nurture' | 'low'
+  if (leadScore >= 70) leadCategory = 'hot'
+  else if (leadScore >= 50) leadCategory = 'warm'
+  else if (leadScore >= 30) leadCategory = 'nurture'
+  else leadCategory = 'low'
+
+  // Consumer Scores
+  const surplus = Math.max(0, monthlySavings - existingSIP)
+  const estimatedSIPCapacity = Math.round(surplus * 0.6)
+
+  const financialHealthScore = Math.round(
+    (financialCapacityScore * 0.3) +
+    ((100 - productGapScore) * 0.3) +
+    (investmentReadinessScore * 0.2) +
+    ((100 - urgencyScore) * 0.2)
+  )
+
+  const sipReadinessScore = Math.min(100, Math.round(
+    (financialCapacityScore * 0.5) +
+    (investmentReadinessScore * 0.5)
+  ))
+
+  const insuranceScore = Math.round(
+    ((data.hasHealthInsurance ? 50 : 0) + (data.hasTermInsurance ? 50 : 0))
+  )
+
+  const taxScore = Math.min(100, Math.round(
+    (data.interestedInTaxSaving ? 40 : 20) +
+    (existingSIP > 0 ? 30 : 0) +
+    (data.hasMutualFunds ? 30 : 0)
+  ))
+
+  const retirementScore = Math.min(100, Math.round(
+    (age < 30 ? 40 : age < 40 ? 30 : age < 50 ? 20 : 10) +
+    (existingSIP > 0 ? 30 : 0) +
+    (data.primaryGoal === 'Retirement Planning' ? 30 : 0)
+  ))
+
+  // Badges
+  const badges: Badge[] = [
+    {
+      id: 'emergency_fund',
+      title: 'Emergency Fund Champion',
+      description: 'You have an emergency fund in place',
+      icon: '🛡️',
+      earned: !!data.hasEmergencyFund,
+      color: '#22c55e',
+    },
+    {
+      id: 'tax_saver',
+      title: 'Tax Saver',
+      description: 'You are actively saving on taxes',
+      icon: '💰',
+      earned: !!data.interestedInTaxSaving && existingSIP > 0,
+      color: '#f59e0b',
+    },
+    {
+      id: 'insurance_protected',
+      title: 'Insurance Protected',
+      description: 'You have adequate insurance coverage',
+      icon: '❤️',
+      earned: !!data.hasHealthInsurance && !!data.hasTermInsurance,
+      color: '#ef4444',
+    },
+    {
+      id: 'sip_ready',
+      title: 'SIP Ready',
+      description: 'You are ready to start a systematic investment plan',
+      icon: '📈',
+      earned: sipReadinessScore >= 60,
+      color: '#8b5cf6',
+    },
+    {
+      id: 'retirement_planner',
+      title: 'Retirement Planner',
+      description: 'You are planning for your retirement',
+      icon: '🏖️',
+      earned: retirementScore >= 60,
+      color: '#0ea5e9',
+    },
+    {
+      id: 'wealth_builder',
+      title: 'Wealth Builder',
+      description: 'You have strong wealth-building habits',
+      icon: '🏆',
+      earned: financialCapacityScore >= 70 && existingSIP > 0,
+      color: '#f59e0b',
+    },
+  ]
+
+  // Recommendations
+  const recommendations: Recommendation[] = []
+
+  if (!data.hasEmergencyFund) {
+    recommendations.push({
+      id: 'emergency_fund',
+      title: 'Build Emergency Fund',
+      description: `Save ${formatAmount(monthlyIncome * 6)} (6 months expenses) in liquid funds for emergencies.`,
+      priority: 'high',
+      category: 'Protection',
+      icon: '🛡️',
+    })
+  }
+
+  if (!data.hasHealthInsurance) {
+    recommendations.push({
+      id: 'health_insurance',
+      title: 'Get Health Insurance',
+      description: 'A medical emergency can wipe out years of savings. Get covered with ₹10-25L health cover.',
+      priority: 'high',
+      category: 'Insurance',
+      icon: '🏥',
+    })
+  }
+
+  if (!data.hasTermInsurance && dependents > 0) {
+    recommendations.push({
+      id: 'term_insurance',
+      title: 'Get Term Insurance',
+      description: `With ${dependents} dependent(s), you need term insurance of at least ${formatAmount(monthlyIncome * 120)}.`,
+      priority: 'high',
+      category: 'Insurance',
+      icon: '❤️',
+    })
+  }
+
+  if (existingSIP === 0 && estimatedSIPCapacity > 0) {
+    recommendations.push({
+      id: 'start_sip',
+      title: `Start ₹${estimatedSIPCapacity.toLocaleString('en-IN')} Monthly SIP`,
+      description: 'Start investing systematically to build long-term wealth through mutual funds.',
+      priority: 'high',
+      category: 'Investment',
+      icon: '📈',
+    })
+  }
+
+  if (data.interestedInTaxSaving) {
+    recommendations.push({
+      id: 'tax_planning',
+      title: 'Optimize Tax Planning',
+      description: 'Invest in ELSS mutual funds to save up to ₹46,800 in taxes under Section 80C.',
+      priority: 'medium',
+      category: 'Tax Planning',
+      icon: '💰',
+    })
+  }
+
+  if (retirementScore < 50) {
+    recommendations.push({
+      id: 'retirement',
+      title: 'Start Retirement Planning',
+      description: 'The earlier you start, the more you benefit from compounding. Begin your retirement corpus today.',
+      priority: 'medium',
+      category: 'Retirement',
+      icon: '🏖️',
+    })
+  }
+
+  // Best conversation starter
+  let bestConversationStarter = ''
+  let topRecommendedProduct = ''
+  let bestTimeToContact = '10 AM - 12 PM'
+
+  if (!data.hasHealthInsurance) {
+    bestConversationStarter = `Hi ${data.name}, I noticed you don't have health insurance. A single hospitalization can cost ₹2-5L today. Would you like to know how to protect your family?`
+    topRecommendedProduct = 'Health Insurance'
+  } else if (!data.hasTermInsurance && dependents > 0) {
+    bestConversationStarter = `Hi ${data.name}, with ${dependents} dependent(s) depending on you, have you thought about what happens if something were to happen to you? Term insurance for ${formatAmount(monthlyIncome * 120)} costs just ₹500-800/month.`
+    topRecommendedProduct = 'Term Insurance'
+  } else if (existingSIP === 0) {
+    bestConversationStarter = `Hi ${data.name}, based on your savings of ₹${monthlySavings?.toLocaleString('en-IN')}/month, starting a ₹${estimatedSIPCapacity.toLocaleString('en-IN')} SIP could grow to ${formatAmount(estimatedSIPCapacity * 12 * 15)} in 15 years. Want to know more?`
+    topRecommendedProduct = 'SIP in Mutual Funds'
+  } else if (data.interestedInTaxSaving) {
+    bestConversationStarter = `Hi ${data.name}, you can save ₹46,800 in taxes this year through ELSS mutual funds. Want me to show you how?`
+    topRecommendedProduct = 'ELSS Tax Saver Fund'
+  } else {
+    bestConversationStarter = `Hi ${data.name}, based on your financial profile, you have an excellent score of ${financialHealthScore}. I have some ideas to help you grow your wealth faster. Would you like to discuss?`
+    topRecommendedProduct = 'Portfolio Review'
+  }
+
+  if (data.profession?.includes('Doctor') || data.profession?.includes('Salaried - Private')) {
+    bestTimeToContact = '7 PM - 9 PM'
+  } else if (data.profession?.includes('Business')) {
+    bestTimeToContact = '11 AM - 1 PM'
+  }
+
+  return {
+    financialHealthScore,
+    sipReadinessScore,
+    insuranceScore,
+    taxScore,
+    retirementScore,
+    badges,
+    recommendations,
+    leadCategory,
+    estimatedSIPCapacity,
+    topRecommendedProduct,
+  }
+}
+
+function formatAmount(amount: number): string {
+  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)}Cr`
+  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)}L`
+  return `₹${amount.toLocaleString('en-IN')}`
+}
+```
+
+---
+
+## File 11: `lib/sheets.ts`
+
+```typescript
+import { google } from 'googleapis'
+
+const getAuth = () => {
+  const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n')
+  
+  return new google.auth.GoogleAuth({
+    credentials: {
+      client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+      private_key: privateKey,
+    },
+    scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+  })
+}
+
+const getSheetsClient = async () => {
+  const auth = getAuth()
+  const authClient = await auth.getClient()
+  return google.sheets({ version: 'v4', auth: authClient as any })
+}
+
+export async function readSheet(spreadsheetId: string, range: string): Promise<any[][]> {
+  try {
+    const sheets = await getSheetsClient()
+    const response = await sheets.spreadsheets.values.get({
+      spreadsheetId,
+      range,
+    })
+    return response.data.values || []
+  } catch (error) {
+    console.error('Error reading sheet:', error)
+    return []
+  }
+}
+
+export async function appendRow(spreadsheetId: string, range: string, values: any[]): Promise<void> {
+  try {
+    const sheets = await getSheetsClient()
+    await sheets.spreadsheets.values.append({
+      spreadsheetId,
+      range,
+      valueInputOption: 'RAW',
+      requestBody: {
+        values: [values],
+      },
+    })
+  } catch (error) {
+    console.error('Error appending row:', error)
+    throw error
+  }
+}
+
+export async function updateRow(
+  spreadsheetId: string,
+  range: string,
+  values: any[]
+): Promise<void> {
+  try {
+    const sheets = await getSheetsClient()
+    await sheets.spreadsheets.values.update({
+      spreadsheetId,
+      range,
+      valueInputOption: 'RAW',
+      requestBody: {
+        values: [values],
+      },
+    })
+  } catch (error) {
+    console.error('Error updating row:', error)
+    throw error
+  }
+}
+
+export async function findRowByValue(
+  spreadsheetId: string,
+  sheetName: string,
+  columnIndex: number,
+  searchValue: string
+): Promise<{ rowIndex: number; rowData: any[] } | null> {
+  try {
+    const data = await readSheet(spreadsheetId, `${sheetName}!A:ZZ`)
+    for (let i = 0; i < data.length; i++) {
+      if (data[i][columnIndex] === searchValue) {
+        return { rowIndex: i + 1, rowData: data[i] }
+      }
+    }
+    return null
+  } catch (error) {
+    console.error('Error finding row:', error)
+    return null
+  }
+}
+
+export async function initializeSheet(
+  spreadsheetId: string,
+  sheetName: string,
+  headers: string[]
+): Promise<void> {
+  try {
+    const sheets = await getSheetsClient()
+    
+    // Check if sheet exists, if not create it
+    const spreadsheet = await sheets.spreadsheets.get({ spreadsheetId })
+    const existingSheets = spreadsheet.data.sheets?.map(s => s.properties?.title) || []
+    
+    if (!existingSheets.includes(sheetName)) {
+      await sheets.spreadsheets.batchUpdate({
+        spreadsheetId,
+        requestBody: {
+          requests: [{
+            addSheet: {
+              properties: { title: sheetName }
+            }
+          }]
+        }
+      })
+    }
+
+    // Check if headers exist
+    const existingData = await readSheet(spreadsheetId, `${sheetName}!A1:A1`)
+    if (!existingData || existingData.length === 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range: `${sheetName}!A1`,
+        valueInputOption: 'RAW',
+        requestBody: {
+          values: [headers],
+        },
+      })
+    }
+  } catch (error) {
+    console.error('Error initializing sheet:', error)
+  }
+}
+
+// MFD Operations
+export async function getMFDByEmail(email: string) {
+  const sheetId = process.env.SHEET_MFD_ID!
+  const data = await readSheet(sheetId, 'MFDs!A:H')
+  
+  for (const row of data) {
+    if (row[2] === email) {
+      return {
+        id: row[0],
+        name: row[1],
+        email: row[2],
+        image: row[3],
+        signupDate: row[4],
+        lastLogin: row[5],
+        planType: row[6] || 'free',
+        googleId: row[7],
+      }
+    }
+  }
+  return null
+}
+
+export async function createMFD(mfd: {
+  id: string
+  name: string
+  email: string
+  image: string
+  googleId: string
+}) {
+  const sheetId = process.env.SHEET_MFD_ID!
+  const now = new Date().toISOString()
+  
+  await appendRow(sheetId, 'MFDs!A:H', [
+    mfd.id,
+    mfd.name,
+    mfd.email,
+    mfd.image,
+    now,
+    now,
+    'free',
+    mfd.googleId,
+  ])
+}
+
+export async function updateMFDLastLogin(email: string) {
+  try {
+    const sheetId = process.env.SHEET_MFD_ID!
+    const result = await findRowByValue(sheetId, 'MFDs', 2, email)
+    if (result) {
+      const { rowIndex } = result
+      const sheets = await getSheetsClient()
+      await sheets.spreadsheets.values.update({
+        spreadsheetId: sheetId,
+        range: `MFDs!F${rowIndex}`,
+        valueInputOption: 'RAW',
+        requestBody: {
+          values: [[new Date().toISOString()]],
+        },
+      })
+    }
+  } catch (error) {
+    console.error('Error updating last login:', error)
+  }
+}
+
+// Campaign Operations
+export async function getCampaignsByMFDId(mfdId: string) {
+  const sheetId = process.env.SHEET_CAMPAIGNS_ID!
+  const data = await readSheet(sheetId, 'Campaigns!A:N')
+  
+  return data
+    .filter(row => row[1] === mfdId && row[0] !== 'Campaign ID')
+    .map(row => ({
+      id: row[0],
+      mfdId: row[1],
+      name: row[2],
+      type: row[3],
+      description: row[4],
+      status: row[5],
+      createdAt: row[6],
+      totalProfiles: Number(row[7]) || 0,
+      hotLeads: Number(row[8]) || 0,
+      potentialAUM: Number(row[9]) || 0,
+      assessmentUrl: row[10],
+      whatsappMessage: row[11],
+      color: row[12],
+      icon: row[13],
+    }))
+}
+
+export async function getCampaignById(campaignId: string) {
+  const sheetId = process.env.SHEET_CAMPAIGNS_ID!
+  const data = await readSheet(sheetId, 'Campaigns!A:N')
+  
+  const row = data.find(r => r[0] === campaignId)
+  if (!row) return null
+  
+  return {
+    id: row[0],
+    mfdId: row[1],
+    name: row[2],
+    type: row[3],
+    description: row[4],
+    status: row[5],
+    createdAt: row[6],
+    totalProfiles: Number(row[7]) || 0,
+    hotLeads: Number(row[8]) || 0,
+    potentialAUM: Number(row[9]) || 0,
+    assessmentUrl: row[10],
+    whatsappMessage: row[11],
+    color: row[12],
+    icon: row[13],
+  }
+}
+
+export async function createCampaign(campaign: any) {
+  const sheetId = process.env.SHEET_CAMPAIGNS_ID!
+  await appendRow(sheetId, 'Campaigns!A:N', [
+    campaign.id,
+    campaign.mfdId,
+    campaign.name,
+    campaign.type,
+    campaign.description,
+    campaign.status,
+    campaign.createdAt,
+    0,
+    0,
+    0,
+    campaign.assessmentUrl,
+    campaign.whatsappMessage,
+    campaign.color,
+    campaign.icon,
+  ])
+}
+
+// Lead Operations
+export async function getLeadsByMFDId(mfdId: string) {
+  const sheetId = process.env.SHEET_LEADS_ID!
+  const data = await readSheet(sheetId, 'Leads!A:AV')
+  
+  return data
+    .filter(row => row[1] === mfdId && row[0] !== 'Lead ID')
+    .map(mapRowToLead)
+}
+
+export async function getLeadById(leadId: string) {
+  const sheetId = process.env.SHEET_LEADS_ID!
+  const data = await readSheet(sheetId, 'Leads!A:AV')
+  const row = data.find(r => r[0] === leadId)
+  if (!row) return null
+  return mapRowToLead(row)
+}
+
+export async function createLead(lead: any) {
+  const sheetId = process.env.SHEET_LEADS_ID!
+  await appendRow(sheetId, 'Leads!A:AV', [
+    lead.id,
+    lead.mfdId,
+    lead.campaignId,
+    lead.assessmentId,
+    lead.name,
+    lead.mobile,
+    lead.email,
+    lead.age,
+    lead.profession,
+    lead.city,
+    lead.monthlyIncome,
+    lead.monthlyExpenditure,
+    lead.monthlySavings,
+    lead.hasHealthInsurance,
+    lead.hasTermInsurance,
+    lead.existingSIP,
+    lead.hasMutualFunds,
+    lead.hasStocks,
+    lead.hasFDs,
+    lead.hasEmergencyFund,
+    lead.maritalStatus,
+    lead.dependents,
+    lead.primaryGoal,
+    lead.timeHorizon,
+    lead.interestedInTaxSaving,
+    lead.interestedInReport,
+    lead.interestedInConsultation,
+    lead.financialHealthScore,
+    lead.sipReadinessScore,
+    lead.insuranceScore,
+    lead.taxScore,
+    lead.retirementScore,
+    lead.financialCapacityScore,
+    lead.productGapScore,
+    lead.investmentReadinessScore,
+    lead.urgencyScore,
+    lead.leadScore,
+    lead.leadCategory,
+    lead.estimatedSIPCapacity,
+    lead.recommendedProducts,
+    lead.bestConversationStarter,
+    lead.bestTimeToContact,
+    lead.submittedAt,
+    '',
+    'new',
+    '',
+    lead.referredBy || '',
+    lead.referralCode || '',
+  ])
+}
+
+function mapRowToLead(row: any[]): any {
+  return {
+    id: row[0],
+    mfdId: row[1],
+    campaignId: row[2],
+    assessmentId: row[3],
+    name: row[4],
+    mobile: row[5],
+    email: row[6],
+    age: Number(row[7]),
+    profession: row[8],
+    city: row[9],
+    monthlyIncome: Number(row[10]),
+    monthlyExpenditure: Number(row[11]),
+    monthlySavings: Number(row[12]),
+    hasHealthInsurance: row[13] === 'true' || row[13] === true,
+    hasTermInsurance: row[14] === 'true' || row[14] === true,
+    existingSIP: Number(row[15]),
+    hasMutualFunds: row[16] === 'true' || row[16] === true,
+    hasStocks: row[17] === 'true' || row[17] === true,
+    hasFDs: row[18] === 'true' || row[18] === true,
+    hasEmergencyFund: row[19] === 'true' || row[19] === true,
+    maritalStatus: row[20],
+    dependents: Number(row[21]),
+    primaryGoal: row[22],
+    timeHorizon: row[23],
+    interestedInTaxSaving: row[24] === 'true' || row[24] === true,
+    interestedInReport: row[25] === 'true' || row[25] === true,
+    interestedInConsultation: row[26] === 'true' || row[26] === true,
+    financialHealthScore: Number(row[27]),
+    sipReadinessScore: Number(row[28]),
+    insuranceScore: Number(row[29]),
+    taxScore: Number(row[30]),
+    retirementScore: Number(row[31]),
+    financialCapacityScore: Number(row[32]),
+    productGapScore: Number(row[33]),
+    investmentReadinessScore: Number(row[34]),
+    urgencyScore: Number(row[35]),
+    leadScore: Number(row[36]),
+    leadCategory: row[37],
+    estimatedSIPCapacity: Number(row[38]),
+    recommendedProducts: row[39],
+    bestConversationStarter: row[40],
+    bestTimeToContact: row[41],
+    submittedAt: row[42],
+    lastContacted: row[43],
+    status: row[44] || 'new',
+    notes: row[45],
+    referredBy: row[46],
+    referralCode: row[47],
+  }
+}
+
+// Referral Operations
+export async function getReferralsByMFDId(mfdId: string) {
+  const sheetId = process.env.SHEET_REFERRALS_ID!
+  const data = await readSheet(sheetId, 'Referrals!A:K')
+  
+  return data
+    .filter(row => row[1] === mfdId && row[0] !== 'Referral ID')
+    .map(row => ({
+      id: row[0],
+      mfdId: row[1],
+      referrerId: row[2],
+      referrerName: row[3],
+      referredEmail: row[4],
+      referredName: row[5],
+      referralCode: row[6],
+      status: row[7],
+      createdAt: row[8],
+      completedAt: row[9],
+      rewardPoints: Number(row[10]) || 0,
+    }))
+}
+
+export async function createReferral(referral: any) {
+  const sheetId = process.env.SHEET_REFERRALS_ID!
+  await appendRow(sheetId, 'Referrals!A:K', [
+    referral.id,
+    referral.mfdId,
+    referral.referrerId,
+    referral.referrerName,
+    referral.referredEmail,
+    referral.referredName || '',
+    referral.referralCode,
+    'pending',
+    new Date().toISOString(),
+    '',
+    0,
+  ])
+}
+
+// Admin Operations
+export async function getAllMFDs() {
+  const sheetId = process.env.SHEET_MFD_ID!
+  const data = await readSheet(sheetId, 'MFDs!A:H')
+  
+  return data
+    .filter(row => row[0] !== 'MFD ID' && row[0])
+    .map(row => ({
+      id: row[0],
+      name: row[1],
+      email: row[2],
+      image: row[3],
+      signupDate: row[4],
+      lastLogin: row[5],
+      planType: row[6] || 'free',
+      googleId: row[7],
+    }))
+}
+
+export async function getAllLeads() {
+  const sheetId = process.env.SHEET_LEADS_ID!
+  const data = await readSheet(sheetId, 'Leads!A:AV')
+  return data.filter(row => row[0] !== 'Lead ID' && row[0]).map(mapRowToLead)
+}
+
+export async function getAllCampaigns() {
+  const sheetId = process.env.SHEET_CAMPAIGNS_ID!
+  const data = await readSheet(sheetId, 'Campaigns!A:N')
+  return data.filter(row => row[0] !== 'Campaign ID' && row[0])
+}
+```
+
+---
+
+## File 12: `lib/auth.ts`
+
+```typescript
+import { NextAuthOptions } from 'next-auth'
+import GoogleProvider from 'next-auth/providers/google'
+import { getMFDByEmail, createMFD, updateMFDLastLogin } from './sheets'
+import { generateId } from './utils'
+
+export const authOptions: NextAuthOptions = {
+  providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+    }),
+  ],
+  callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider === 'google') {
+        try {
+          const existingMFD = await getMFDByEmail(user.email!)
+          
+          if (!existingMFD) {
+            await createMFD({
+              id: generateId('MFD'),
+              name: user.name || '',
+              email: user.email || '',
+              image: user.image || '',
+              googleId: account.providerAccountId,
+            })
+          } else {
+            await updateMFDLastLogin(user.email!)
+          }
+          return true
+        } catch (error) {
+          console.error('SignIn error:', error)
+          return true // Still allow sign in even if sheet update fails
+        }
+      }
+      return true
+    },
+    async session({ session, token }) {
+      if (session.user?.email) {
+        const mfd = await getMFDByEmail(session.user.email)
+        if (mfd) {
+          (session as any).mfd = mfd
+          ;(session as any).isAdmin = session.user.email === process.env.ADMIN_EMAIL
+        }
+      }
+      return session
+    },
+    async jwt({ token, account, user }) {
+      if (account) {
+        token.accessToken = account.access_token
+      }
+      return token
+    },
+  },
+  pages: {
+    signIn: '/login',
+    error: '/login',
+  },
+  session: {
+    strategy: 'jwt',
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+}
+```
+
+---
+
+## File 13: `app/globals.css`
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 199 89% 48%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    @apply bg-gradient-to-r from-brand-600 to-brand-400;
+  }
+  
+  .gradient-hero {
+    background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, rgba(14,165,233,0.1) 0%, rgba(139,92,246,0.1) 100%);
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 to-purple-600 bg-clip-text text-transparent;
+  }
+}
+
+/* Score Animation */
+.score-circle {
+  transition: stroke-dashoffset 1.5s ease-in-out;
+}
+
+/* Shimmer Loading */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.8) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Mobile menu */
+.sidebar-mobile {
+  @apply fixed inset-0 z-50 lg:hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+```
+
+---
+
+## File 14: `app/layout.tsx`
+
+```typescript
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { Providers } from './providers'
+
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  title: 'FinHealth Pro - AI-Powered Prospect Intelligence for MFDs',
+  description: 'Convert warm audiences into high-value clients with AI-powered Financial Health Assessments.',
+  keywords: 'mutual fund distributor, financial health score, lead intelligence, MFD platform',
+  openGraph: {
+    title: 'FinHealth Pro',
+    description: 'Discover your Financial Health Score in 3 minutes.',
+    type: 'website',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={inter.className}>
+        <Providers>
+          {children}
+        </Providers>
+      </body>
+    </html>
+  )
+}
+```
+
+---
+
+## File 15: `app/providers.tsx`
+
+```typescript
+'use client'
+
+import { SessionProvider } from 'next-auth/react'
+import { Toaster } from '@/components/ui/toaster'
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <SessionProvider>
+      {children}
+      <Toaster />
+    </SessionProvider>
+  )
+}
+```
+
+---
+
+## File 16: `app/page.tsx` (Landing Page)
+
+```typescript
+import { Hero } from '@/components/landing/Hero'
+import { Features } from '@/components/landing/Features'
+import { HowItWorks } from '@/components/landing/HowItWorks'
+import { Testimonials } from '@/components/landing/Testimonials'
+import { Pricing } from '@/components/landing/Pricing'
+import { FAQ } from '@/components/landing/FAQ'
+import { LandingNav } from '@/components/landing/LandingNav'
+import { LandingFooter } from '@/components/landing/LandingFooter'
+
+export default function LandingPage() {
+  return (
+    <div className="min-h-screen bg-white">
+      <LandingNav />
+      <main>
+        <Hero />
+        <Features />
+        <HowItWorks />
+        <Testimonials />
+        <Pricing />
+        <FAQ />
+      </main>
+      <LandingFooter />
+    </div>
+  )
+}
+```
+
+---
+
+## File 17: `app/(auth)/login/page.tsx`
+
+```typescript
+'use client'
+
+import { signIn, useSession } from 'next-auth/react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { TrendingUp, Shield, Users, BarChart3 } from 'lucide-react'
+
+export default function LoginPage() {
+  const { data: session, status } = useSession()
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [isLoading, setIsLoading] = useState(false)
+  const callbackUrl = searchParams.get('callbackUrl') || '/dashboard'
+
+  useEffect(() => {
+    if (status === 'authenticated') {
+      router.push('/dashboard')
+    }
+  }, [status, router])
+
+  const handleGoogleSignIn = async () => {
+    setIsLoading(true)
+    await signIn('google', { callbackUrl: '/dashboard' })
+  }
+
+  const features = [
+    { icon: <BarChart3 className="w-5 h-5" />, text: 'AI Lead Scoring & Intelligence' },
+    { icon: <Users className="w-5 h-5" />, text: 'Financial Health Assessments' },
+    { icon: <TrendingUp className="w-5 h-5" />, text: 'Campaign Management' },
+    { icon: <Shield className="w-5 h-5" />, text: 'Referral Engine' },
+  ]
+
+  return (
+    <div className="min-h-screen flex">
+      {/* Left Panel */}
+      <div className="hidden lg:flex lg:w-1/2 gradient-hero items-center justify-center p-12">
+        <div className="text-white max-w-md">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <TrendingUp className="w-7 h-7 text-white" />
+              </div>
+              <span className="text-2xl font-bold">FinHealth Pro</span>
+            </div>
+            
+            <h2 className="text-4xl font-bold mb-4 leading-tight">
+              Turn Warm Audiences Into High-Value Clients
+            </h2>
+            <p className="text-white/80 text-lg mb-8">
+              AI-powered Prospect Intelligence Platform for Mutual Fund Distributors.
+            </p>
+            
+            <div className="space-y-4">
+              {features.map((f, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 + i * 0.1 }}
+                  className="flex items-center gap-3 bg-white/10 rounded-xl p-3"
+                >
+                  <div className="text-white/80">{f.icon}</div>
+                  <span className="text-white/90">{f.text}</span>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="mt-10 grid grid-cols-3 gap-4">
+              {[
+                { label: 'MFDs', value: '500+' },
+                { label: 'Leads/Month', value: '25K+' },
+                { label: 'Conversion Rate', value: '3x' },
+              ].map((stat, i) => (
+                <div key={i} className="text-center bg-white/10 rounded-xl p-3">
+                  <div className="text-2xl font-bold">{stat.value}</div>
+                  <div className="text-white/70 text-sm">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Right Panel */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="w-full max-w-md"
+        >
+          {/* Mobile Logo */}
+          <div className="lg:hidden flex items-center gap-2 mb-8">
+            <div className="w-10 h-10 gradient-hero rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-6 h-6 text-white" />
+            </div>
+            <span className="text-xl font-bold text-gradient">FinHealth Pro</span>
+          </div>
+
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Welcome Back 👋
+          </h1>
+          <p className="text-gray-500 mb-8">
+            Sign in to your MFD dashboard and grow your business.
+          </p>
+
+          <button
+            onClick={handleGoogleSignIn}
+            disabled={isLoading}
+            className="w-full flex items-center justify-center gap-3 bg-white border-2 border-gray-200 hover:border-brand-500 hover:shadow-md text-gray-700 font-semibold py-4 px-6 rounded-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {isLoading ? (
+              <div className="w-5 h-5 border-2 border-gray-300 border-t-brand-500 rounded-full animate-spin" />
+            ) : (
+              <svg className="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+            )}
+            {isLoading ? 'Signing in...' : 'Sign up / Sign in with Google'}
+          </button>
+
+          <p className="text-center text-gray-400 text-sm mt-4">
+            No password required. No credit card needed.
+          </p>
+
+          <div className="mt-8 p-4 bg-brand-50 rounded-xl border border-brand-100">
+            <p className="text-sm text-brand-700 text-center">
+              🚀 <strong>Free plan includes</strong> 50 leads/month, 3 campaigns, and full analytics.
+            </p>
+          </div>
+
+          <p className="mt-6 text-center text-xs text-gray-400">
+            By signing in, you agree to our{' '}
+            <a href="#" className="text-brand-500 hover:underline">Terms of Service</a>
+            {' '}and{' '}
+            <a href="#" className="text-brand-500 hover:underline">Privacy Policy</a>
+          </p>
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## File 18: `app/(dashboard)/layout.tsx`
+
+```typescript
+'use client'
+
+import { useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { Sidebar } from '@/components/dashboard/Sidebar'
+import { TopNav } from '@/components/dashboard/TopNav'
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const { data: session, status } = useSession()
+  const router = useRouter()
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/login')
+    }
+  }, [status, router])
+
+  if (status === 'loading') {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+
+  if (status === 'unauthenticated') return null
+
+  return (
+    <div className="flex h-screen bg-gray-50 overflow-hidden">
+      {/* Sidebar */}
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <TopNav 
+          session={session} 
+          onMenuClick={() => setSidebarOpen(true)} 
+        />
+        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## File 19: `app/(dashboard)/dashboard/page.tsx`
+
+```typescript
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useSession } from 'next-auth/react'
+import { motion } from 'framer-motion'
+import { 
+  Users, TrendingUp, DollarSign, Target, 
+  Phone, MessageCircle, Plus, QrCode, 
+  Share2, Star, Clock, Flame
+} from 'lucide-react'
+import { KPICard } from '@/components/dashboard/KPICard'
+import { LeadCard } from '@/components/dashboard/LeadCard'
+import { CampaignCard } from '@/components/dashboard/CampaignCard'
+import { QuickActions } from '@/components/dashboard/QuickActions'
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'
+import { getGreeting, formatCurrency } from '@/lib/utils'
+import type { DashboardData } from '@/types'
+
+export default function DashboardPage() {
+  const { data: session } = useSession()
+  const [data, setData] = useState<DashboardData | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchDashboardData()
+  }, [])
+
+  const fetchDashboardData = async () => {
+    try {
+      const res = await fetch('/api/mfd/dashboard')
+      if (res.ok) {
+        const json = await res.json()
+        setData(json)
+      }
+    } catch (error) {
+      console.error('Error fetching dashboard:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+
+  const mfdName = (session as any)?.mfd?.name || session?.user?.name || 'there'
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Welcome Section */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      >
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">
+            {getGreeting()}, {mfdName.split(' ')[0]} 👋
+          </h1>
+          <p className="text-gray-500 mt-1">
+            Here's what's happening with your leads today
+          </p>
+        </div>
+        <QuickActions />
+      </motion.div>
+
+      {/* KPI Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <KPICard
+          title="Hot Leads"
+          value={data?.hotLeads?.length || 0}
+          icon={<Flame className="w-5 h-5" />}
+          color="red"
+          trend="+12%"
+          description="Ready to convert"
+        />
+        <KPICard
+          title="Follow-ups Due"
+          value={data?.followUps?.length || 0}
+          icon={<Clock className="w-5 h-5" />}
+          color="orange"
+          trend="Today"
+          description="Need attention"
+        />
+        <KPICard
+          title="Potential AUM"
+          value={formatCurrency(data?.potentialAUM || 0)}
+          icon={<DollarSign className="w-5 h-5" />}
+          color="green"
+          trend="+8%"
+          description="This month"
+        />
+        <KPICard
+          title="Conversions"
+          value={data?.totalConversions || 0}
+          icon={<Target className="w-5 h-5" />}
+          color="blue"
+          trend="+3"
+          description="This month"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        {/* Today's Priority Leads */}
+        <div className="xl:col-span-2">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-red-500" />
+                  Today's Priority Leads
+                </h2>
+                <p className="text-sm text-gray-500">Call these leads first</p>
+              </div>
+              <a href="/leads?filter=hot" className="text-sm text-brand-600 hover:underline font-medium">
+                View All →
+              </a>
+            </div>
+
+            {data?.hotLeads && data.hotLeads.length > 0 ? (
+              <div className="space-y-3">
+                {data.hotLeads.slice(0, 5).map((lead, i) => (
+                  <motion.div
+                    key={lead.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                  >
+                    <LeadCard lead={lead} compact />
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8 text-gray-400">
+                <Users className="w-12 h-12 mx-auto mb-3 opacity-30" />
+                <p className="font-medium">No hot leads yet</p>
+                <p className="text-sm mt-1">Create a campaign to start collecting leads</p>
+                <a
+                  href="/campaigns/create"
+                  className="mt-4 inline-flex items-center gap-2 bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  Create Campaign
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Column */}
+        <div className="space-y-6">
+          {/* New Leads Today */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h2 className="text-lg font-bold text-gray-900 mb-4">New Leads Today</h2>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: 'Total', value: data?.newLeadsToday || 0, color: 'bg-blue-50 text-blue-700' },
+                { label: 'Hot', value: data?.newHotLeadsToday || 0, color: 'bg-red-50 text-red-700' },
+                { label: 'Referrals', value: 0, color: 'bg-purple-50 text-purple-700' },
+              ].map((item, i) => (
+                <div key={i} className={`${item.color} rounded-xl p-3 text-center`}>
+                  <div className="text-2xl font-bold">{item.value}</div>
+                  <div className="text-xs font-medium mt-1">{item.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Follow-ups Due */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-bold text-gray-900">Follow-ups Due</h2>
+              <span className="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded-full font-medium">
+                {data?.followUps?.length || 0} pending
+              </span>
+            </div>
+            {data?.followUps && data.followUps.length > 0 ? (
+              <div className="space-y-2">
+                {data.followUps.slice(0, 3).map((lead) => (
+                  <div key={lead.id} className="flex items-center justify-between p-3 bg-orange-50 rounded-xl">
+                    <div>
+                      <p className="font-medium text-gray-900 text-sm">{lead.name}</p>
+                      <p className="text-xs text-gray-500">
+                        {lead.lastContacted ? `Last: ${new Date(lead.lastContacted).toLocaleDateString('en-IN')}` : 'Not contacted yet'}
+                      </p>
+                    </div>
+                    <div className="flex gap-1">
+                      <a
+                        href={`tel:${lead.mobile}`}
+                        className="p-1.5 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                      </a>
+                      <a
+                        href={`https://wa.me/91${lead.mobile}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-gray-400 text-sm text-center py-4">No follow-ups due today 🎉</p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Active Campaigns */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h2 className="text-lg font-bold text-gray-900">Active Campaigns</h2>
+            <p className="text-sm text-gray-500">Performance overview</p>
+          </div>
+          <a href="/campaigns/create" className="flex items-center gap-2 bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-brand-700 transition-colors">
+            <Plus className="w-4 h-4" />
+            New Campaign
+          </a>
+        </div>
+
+        {data?.activeCampaigns && data.activeCampaigns.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {data.activeCampaigns.map((campaign, i) => (
+              <motion.div
+                key={campaign.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <CampaignCard campaign={campaign} />
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-8 text-gray-400">
+            <Share2 className="w-12 h-12 mx-auto mb-3 opacity-30" />
+            <p className="font-medium">No active campaigns</p>
+            <p className="text-sm mt-1">Create your first campaign to start collecting leads</p>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## File 20: `app/(dashboard)/leads/page.tsx`
+
+```typescript
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Search, Filter, Download, Phone, MessageCircle, Eye, TrendingUp, Flame, Users, Star } from 'lucide-react'
+import { LeadCard } from '@/components/dashboard/LeadCard'
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'
+import { getLeadCategoryColor, getLeadCategoryLabel, formatCurrency } from '@/lib/utils'
+import type { Lead } from '@/types'
+
+const FILTERS = [
+  { label: 'All Leads', value: 'all', icon: '👥' },
+  { label: 'Hot Leads', value: 'hot', icon: '🔥' },
+  { label: 'Warm Leads', value: 'warm', icon: '⚡' },
+  { label: 'Nurture', value: 'nurture', icon: '💧' },
+  { label: 'Follow-ups', value: 'followup', icon: '📞' },
+]
+
+export default function LeadsPage() {
+  const searchParams = useSearchParams()
+  const [leads, setLeads] = useState<Lead[]>([])
+  const [filtered, setFiltered] = useState<Lead[]>([])
+  const [loading, setLoading] = useState(true)
+  const [search, setSearch] = useState('')
+  const [activeFilter, setActiveFilter] = useState(searchParams.get('filter') || 'all')
+  const [sortBy, setSortBy] = useState<'score' | 'date' | 'income'>('score')
+
+  useEffect(() => {
+    fetchLeads()
+  }, [])
+
+  useEffect(() => {
+    applyFilters()
+  }, [leads, search, activeFilter, sortBy])
+
+  const fetchLeads = async () => {
+    try {
+      const res = await fetch('/api/leads')
+      if (res.ok) {
+        const data = await res.json()
+        setLeads(data.leads || [])
+      }
+    } catch (error) {
+      console.error('Error fetching leads:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const applyFilters = () => {
+    let result = [...leads]
+
+    // Category filter
+    if (activeFilter === 'hot') result = result.filter(l => l.leadCategory === 'hot')
+    else if (activeFilter === 'warm') result = result.filter(l => l.leadCategory === 'warm')
+    else if (activeFilter === 'nurture') result = result.filter(l => l.leadCategory === 'nurture')
+    else if (activeFilter === 'followup') result = result.filter(l => l.status === 'contacted')
+
+    // Search
+    if (search) {
+      const q = search.toLowerCase()
+      result = result.filter(l =>
+        l.name?.toLowerCase().includes(q) ||
+        l.mobile?.includes(q) ||
+        l.city?.toLowerCase().includes(q) ||
+        l.profession?.toLowerCase().includes(q)
+      )
+    }
+
+    // Sort
+    if (sortBy === 'score') result.sort((a, b) => b.leadScore - a.leadScore)
+    else if (sortBy === 'date') result.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime())
+    else if (sortBy === 'income') result.sort((a, b) => b.monthlyIncome - a.monthlyIncome)
+
+    setFiltered(result)
+  }
+
+  const stats = {
+    total: leads.length,
+    hot: leads.filter(l => l.leadCategory === 'hot').length,
+    warm: leads.filter(l => l.leadCategory === 'warm').length,
+    potentialAUM: leads.reduce((sum, l) => sum + (l.estimatedSIPCapacity * 12 * 10), 0),
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <LoadingSpinner size="lg" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Lead Intelligence</h1>
+          <p className="text-gray-500">AI-scored and prioritized for maximum conversion</p>
+        </div>
+        <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-xl text-sm font-medium hover:bg-gray-50 transition-colors">
+          <Download className="w-4 h-4" />
+          Export CSV
+        </button>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[
+          { label: 'Total Leads', value: stats.total, icon: '👥', color: 'bg-blue-50 text-blue-700' },
+          { label: 'Hot Leads', value: stats.hot, icon: '🔥', color: 'bg-red-50 text-red-700' },
+          { label: 'Warm Leads', value: stats.warm, icon: '⚡', color: 'bg-orange-50 text-orange-700' },
+          { label: 'Potential AUM', value: formatCurrency(stats.potentialAUM), icon: '💰', color: 'bg-green-50 text-green-700' },
+        ].map((stat, i) => (
+          <div key={i} className={`${stat.color} rounded-xl p-4`}>
+            <div className="text-2xl mb-1">{stat.icon}</div>
+            <div className="text-xl font-bold">{stat.value}</div>
+            <div className="text-xs font-medium">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Filters and Search */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+        <div className="flex flex-col sm:flex-row gap-4">
+          {/* Search */}
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <input
+              type="text"
+              placeholder="Search by name, mobile, city..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+
+          {/* Sort */}
+          <select
+            value={sortBy}
+            onChange={e => setSortBy(e.target.value as any)}
+            className="px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="score">Sort by Score</option>
+            <option value="date">Sort by Date</option>
+            <option value="income">Sort by Income</option>
+          </select>
+        </div>
+
+        {/* Filter Pills */}
+        <div className="flex flex-wrap gap-2 mt-4">
+          {FILTERS.map(f => (
+            <button
+              key={f.value}
+              onClick={() => setActiveFilter(f.value)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+                activeFilter === f.value
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              <span>{f.icon}</span>
+              {f.label}
+              {f.value === 'hot' && stats.hot > 0 && (
+                <span className={`text-xs px-1.5 py-0.5 rounded-full ${activeFilter === 'hot' ? 'bg-white/20' : 'bg-red-100 text-red-600'}`}>
+                  {stats.hot}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Leads List */}
+      <AnimatePresence>
+        {filtered.length > 0 ? (
+          <div className="space-y-3">
+            {filtered.map((lead, i) => (
+              <motion.div
+                key={lead.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ delay: i * 0.03 }}
+              >
+                <LeadCard lead={lead} />
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12 text-gray-400">
+            <Users className="w-16 h-16 mx-auto mb-4 opacity-30" />
+            <p className="text-lg font-medium">No leads found</p>
+            <p className="text-sm mt-1">
+              {search ? 'Try a different search term' : 'Create a campaign to start collecting leads'}
+            </p>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+```
+
+---
+
+## File 21: `app/(dashboard)/campaigns/page.tsx`
+
+```typescript
+'use client'
+
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { Plus, Share2, QrCode, Eye, Users, TrendingUp, Copy, ExternalLink } from 'lucide-react'
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'
+import { CAMPAIGN_TYPES } from '@/lib/constants'
+import { formatCurrency, formatDate } from '@/lib/utils'
+import type { Campaign } from '@/types'
+
+export default function CampaignsPage() {
+  const [campaigns, setCampaigns] = useState<Campaign[]>([])
+  const [loading, setLoading] = useState(true)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetchCampaigns()
+  }, [])
+
+  const fetchCampaigns = async () => {
+    try {
+      const res = await fetch('/api/campaigns')
+      if (res.ok) {
+        const data = await res.json()
+        setCampaigns(data.campaigns || [])
+      }
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const copyLink = async (campaign: Campaign) => {
+    await navigator.clipboard.writeText(campaign.assessmentUrl)
+    setCopiedId(campaign.id)
+    setTimeout(() => setCopiedId(null), 2000)
+  }
+
+  if (loading) return <div className="flex items-center justify-center h-64"><LoadingSpinner size="lg" /></div>
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Campaigns</h1>
+          <p className="text-gray-500">Manage your lead generation campaigns</p>
+        </div>
+        <Link
+          href="/campaigns/create"
+          className="flex items-center gap-2 bg-brand-600 text-white px-4 py-2.5 rounded-xl font-medium hover:bg-brand-700 transition-colors"
+        >
+          <Plus className="w-4 h-4" />
+          New Campaign
+        </Link>
+      </div>
+
+      {campaigns.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {campaigns.map((campaign, i) => {
+            const typeConfig = CAMPAIGN_TYPES[campaign.type as keyof typeof CAMPAIGN_TYPES]
+            return (
+              <motion.div
+                key={campaign.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+              >
+                {/* Header */}
+                <div
+                  className="h-2"
+                  style={{ backgroundColor: campaign.color || typeConfig?.color || '#0ea5e9' }}
+                />
+                <div className="p-5">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center text-xl"
+                        style={{ backgroundColor: `${campaign.color || typeConfig?.color || '#0ea5e9'}20` }}
+                      >
+                        {campaign.icon || typeConfig?.icon || '📊'}
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-gray-900">{campaign.name}</h3>
+                        <span className="text-xs text-gray-500">{typeConfig?.label}</span>
+                      </div>
+                    </div>
+                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${
+                      campaign.status === 'active' ? 'bg-green-100 text-green-700' :
+                      campaign.status === 'paused' ? 'bg-yellow-100 text-yellow-700' :
+                      'bg-gray-100 text-gray-600'
+                    }`}>
+                      {campaign.status}
+                    </span>
+                  </div>
+
+                  {/* Stats */}
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    {[
+                      { label: 'Profiles', value: campaign.totalProfiles || 0 },
+                      { label: 'Hot Leads', value: campaign.hotLeads || 0 },
+                      { label: 'Potential AUM', value: formatCurrency(campaign.potentialAUM || 0) },
+                    ].map((stat, j) => (
+                      <div key={j} className="bg-gray-50 rounded-xl p-2.5 text-center">
+                        <div className="font-bold text-gray-900">{stat.value}</div>
+                        <div className="text-xs text-gray-500">{stat.label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Created Date */}
+                  <p className="text-xs text-gray-400 mb-4">Created {formatDate(campaign.createdAt)}</p>
+
+                  {/* Actions */}
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => copyLink(campaign)}
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 border border-gray-200 rounded-xl text-sm font-medium hover:bg-gray-50 transition-colors"
+                    >
+                      {copiedId === campaign.id ? (
+                        <><span className="text-green-600">✓</span> Copied!</>
+                      ) : (
+                        <><Copy className="w-3.5 h-3.5" /> Copy Link</>
+                      )}
+                    </button>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(campaign.whatsappMessage || '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1.5 px-3 py-2 bg-green-600 text-white rounded-xl text-sm font-medium hover:bg-green-700 transition-colors"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      Share
+                    </a>
+                    <a
+                      href={campaign.assessmentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center p-2 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4 text-gray-600" />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+          <Share2 className="w-16 h-16 mx-auto mb-4 text-gray-300" />
+          <h3 className="text-lg font-bold text-gray-700 mb-2">No campaigns yet</h3>
+          <p className="text-gray-400 mb-6">Create your first campaign to start collecting leads from events and seminars</p>
+          <Link
+            href="/campaigns/create"
+            className="inline-flex items-center gap-2 bg-brand-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-brand-700 transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            Create First Campaign
+          </Link>
+        </div>
+      )}
+    </div>
+  )
+}
+```
+
+---
+
+## File 22: `app/(dashboard)/campaigns/create/page.tsx`
+
+```typescript
+'use client'
+
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowLeft, CheckCircle, Loader2 } from 'lucide-react'
+import Link from 'next/link'
+import { CAMPAIGN_TYPES } from '@/lib/constants'
+import type { CampaignType } from '@/types'
+
+export default function CreateCampaignPage() {
+  const router = useRouter()
+  const [step, setStep] = useState(1)
+  const [loading, setLoading] = useState(false)
+  const [created, setCreated] = useState<any>(null)
+  const [form, setForm] = useState({
+    type: '' as CampaignType,
+    name: '',
+    description: '',
+  })
+
+  const handleTypeSelect = (type: CampaignType) => {
+    const config = CAMPAIGN_TYPES[type]
+    setForm({
+      type,
+      name: config.label,
+      description: config.description,
+    })
+    setStep(2)
+  }
+
+  const handleCreate = async () => {
+    if (!form.type || !form.name) return
+    setLoading(true)
+    try {
+      const res = await fetch('/api/campaigns', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (res.ok) {
+        const data = await res.json()
+        setCreated(data.campaign)
+        setStep(3)
+      }
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const copyToClipboard = async (text: string) => {
+    await navigator.clipboard.writeText(text)
+    alert('Copied to clipboard!')
+  }
+
+  return (
+    <div className="max-w-2xl mx-auto space-y-6">
+      {/* Header */}
+      <div className="flex items-center gap-4">
+        <Link href="/campaigns" className="p-2 hover:bg-gray-100 rounded-xl transition-colors">
+          <ArrowLeft className="w-5 h-5 text-gray-600" />
+        </Link>
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Create Campaign</h1>
+          <p className="text-gray-500">Set up a new lead generation campaign</p>
+        </div>
+      </div>
+
+      {/* Progress */}
+      <div className="flex items-center gap-2">
+        {[1, 2, 3].map(s => (
+          <div key={s} className="flex items-center gap-2">
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
+              step >= s ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-400'
+            }`}>
+              {step > s ? '✓' : s}
+            </div>
+            {s < 3 && <div className={`h-0.5 w-12 ${step > s ? 'bg-brand-600' : 'bg-gray-200'}`} />}
+          </div>
+        ))}
+        <span className="text-sm text-gray-500 ml-2">
+          {step === 1 ? 'Choose Type' : step === 2 ? 'Customize' : 'Launch!'}
+        </span>
+      </div>
+
+      <AnimatePresence mode="wait">
+        {/* Step 1: Choose Type */}
+        {step === 1 && (
+          <motion.div
+            key="step1"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+          >
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h2 className="text-lg font-bold text-gray-900 mb-2">What type of campaign?</h2>
+              <p className="text-gray-500 text-sm mb-6">Choose a template to get started instantly</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {Object.entries(CAMPAIGN_TYPES).map(([key, config]) => (
+                  <button
+                    key={key}
+                    onClick={() => handleTypeSelect(key as CampaignType)}
+                    className="flex items-start gap-3 p-4 border-2 border-gray-100 hover:border-brand-400 hover:bg-brand-50 rounded-xl text-left transition-all group"
+                  >
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
+                      style={{ backgroundColor: `${config.color}20` }}
+                    >
+                      {config.icon}
+                    </div>
+                    <div>
+                      <div className="font-semibold text-gray-900 group-hover:text-brand-700 text-sm">{config.label}</div>
+                      <div className="text-xs text-gray-500 mt-0.5">{config.description}</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Step 2: Customize */}
+        {step === 2 && (
+          <motion.div
+            key="step2"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+          >
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+              <h2 className="text-lg font-bold text-gray-900">Customize your campaign</h2>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Campaign Name</label>
+                <input
+                  type="text"
+                  value={form.name}
+                  onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  placeholder="e.g., Teachers Association Event - June 2024"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Description (Optional)</label>
+                <textarea
+                  value={form.description}
+                  onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+                  rows={3}
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  placeholder="Add notes about this campaign..."
+                />
+              </div>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setStep(1)}
+                  className="flex-1 py-3 border border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition-colors"
+                >
+                  Back
+                </button>
+                <button
+                  onClick={handleCreate}
+                  disabled={loading || !form.name}
+                  className="flex-2 flex-1 flex items-center justify-center gap-2 bg-brand-600 text-white py-3 rounded-xl font-medium hover:bg-brand-700 transition-colors disabled:opacity-60"
+                >
+                  {loading ? (
+                    <><Loader2 className="w-4 h-4 animate-spin" /> Creating...</>
+                  ) : (
+                    '🚀 Launch Campaign'
+                  )}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Step 3: Success */}
+        {step === 3 && created && (
+          <motion.div
+            key="step3"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+          >
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle className="w-8 h-8 text-green-600" />
+              </div>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">Campaign Created! 🎉</h2>
+              <p className="text-gray-500 mb-6">Your campaign is live and ready to collect leads.</p>
+
+              {/* Assessment Link */}
+              <div className="bg-gray-50 rounded-xl p-4 mb-4 text-left">
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Assessment Link</label>
+                <div className="flex items-center gap-2 mt-2">
+                  <input
+                    readOnly
+                    value={created.assessmentUrl}
+                    className="flex-1 text-sm bg-white border border-gray-200 rounded-lg px-3 py-2 font-mono"
+                  />
+                  <button
+                    onClick={() => copyToClipboard(created.assessmentUrl)}
+                    className="px-3 py-2 bg-brand-600 text-white rounded-lg text-sm hover:bg-brand-700"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              {/* WhatsApp Message */}
+              <div className="bg-green-50 rounded-xl p-4 mb-6 text-left">
+                <label className="text-xs font-semibold text-green-700 uppercase tracking-wide">WhatsApp Message (Ready to Send!)</label>
+                <p className="text-sm text-gray-700 mt-2 whitespace-pre-line">{created.whatsappMessage}</p>
+                <button
+                  onClick={() => copyToClipboard(created.whatsappMessage)}
+                  className="mt-3 text-xs text-green-700 underline"
+                >
+                  Copy Message
+                </button>
+              </div>
+
+              <div className="flex gap-3">
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(created.whatsappMessage)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-3 bg-green-600 text-white rounded-xl font-medium hover:bg-green-700 transition-colors"
+                >
+                  📱 Share on WhatsApp
+                </a>
+                <Link
+                  href="/campaigns"
+                  className="flex-1 py-3 border border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition-colors text-center"
+                >
+                  View All Campaigns
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+```
+
+---
+
+## File 23: `app/(dashboard)/referrals/page.tsx`
+
+```typescript
+'use client'
+
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Gift, Copy, Share2, Users, TrendingUp, Star } from 'lucide-react'
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'
+import type { Referral } from '@/types'
+
+export default function ReferralsPage() {
+  const [referrals, setReferrals] = useState<Referral[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(()
